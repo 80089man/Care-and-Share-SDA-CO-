@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity - Care & Share Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* EXACT background from home page */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Background shapes from home page */
+        .bg-shapes {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .bg-shapes .blob {
+            position: absolute;
+            filter: blur(30px);
+            opacity: 0.25;
+            border-radius: 50%;
+            transform: translateZ(0);
+        }
+        
+        .bg-shapes .b1 { 
+            width: 280px; 
+            height: 280px; 
+            background: radial-gradient(circle at 30% 30%, #ffdf6c, #ff8a00); 
+            top: -60px; 
+            left: -60px; 
+        }
+        
+        .bg-shapes .b2 { 
+            width: 340px; 
+            height: 340px; 
+            background: radial-gradient(circle at 30% 30%, #8f94fb, #4e54c8); 
+            bottom: 10%; 
+            right: -80px; 
+        }
+        
+        .bg-shapes .b3 { 
+            width: 220px; 
+            height: 220px; 
+            background: radial-gradient(circle at 30% 30%, #00f7ff, #4facfe); 
+            top: 35%; 
+            right: 15%; 
+        }
+        
+        .bg-shapes .b4 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #ff0057);
+            top: 60%;
+            left: 10%;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+        
+        .bg-shapes .b5 {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 30% 30%, #00f7ff, #4facfe);
+            top: 20%;
+            right: 20%;
+            animation: blobFloat 10s ease-in-out infinite reverse;
+        }
+        
+        /* EXACT header from home page */
+        .enhanced-header {
+            position: relative;
+            background: linear-gradient(90deg, rgba(15, 32, 39, 0.95), rgba(32, 58, 67, 0.95));
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: #00f7ff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        
+        .header-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f7ff, transparent);
+            animation: headerGlow 4s ease-in-out infinite;
+        }
+        
+        .enhanced-nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(0, 247, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: #00f7ff;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 247, 255, 0.3);
+        }
+        
+        .nav-link.active {
+            background: #00f7ff;
+            color: #0a0a0a;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+        }
+        
+        /* Hero Section */
+        .charity-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .charity-hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: heroFadeIn 1s ease-out;
+        }
+        
+        .charity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ff9955, #ff6b6b);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .charity-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title-line {
+            display: block;
+        }
+        
+        .title-highlight {
+            display: block;
+            background: linear-gradient(135deg, #00f7ff, #ff0057);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+        
+        .charity-description {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ddd;
+        }
+        
+        .charity-stats-hero {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #00f7ff;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #bbb;
+        }
+        
+        .charity-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .charity-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .primary-cta {
+            background: linear-gradient(135deg, #ff0057, #ff6b6b);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 0, 87, 0.3);
+        }
+        
+        .secondary-cta {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            box-shadow: 0 8px 25px rgba(78, 84, 200, 0.3);
+        }
+        
+        .charity-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Featured Charities */
+        .featured-charities {
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #fff;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #bbb;
+        }
+        
+        .charities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .charity-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .charity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .charity-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .charity-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00f7ff, #4facfe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.3);
+        }
+        
+        .charity-badge {
+            background: rgba(0, 247, 255, 0.2);
+            color: #00f7ff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        .charity-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .charity-card p {
+            margin-bottom: 1.5rem;
+            color: #bbb;
+        }
+        
+        .charity-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .charity-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            background: rgba(0, 247, 255, 0.2);
+            color: #00f7ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        .charity-progress {
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #00f7ff, #4facfe);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #bbb;
+        }
+        
+        .charity-donate-btn {
+            background: linear-gradient(135deg, #00f7ff, #4facfe);
+            color: #0a0a0a;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .charity-donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 247, 255, 0.3);
+        }
+        
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .impact-item {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        
+        .impact-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00f7ff, #4facfe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.3);
+            margin: 0 auto 1.5rem;
+        }
+        
+        .impact-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .impact-item p {
+            margin-bottom: 1.5rem;
+            color: #bbb;
+        }
+        
+        .impact-stats {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .impact-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #00f7ff;
+        }
+        
+        .impact-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #bbb;
+        }
+        
+        /* Testimonials */
+        .charity-testimonials {
+            padding: 5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .rating {
+            color: #ffdf6c;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #bbb;
+        }
+        
+        .testimonial-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 247, 255, 0.2);
+            color: #00f7ff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            color: #333;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: #4e54c8;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-content {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-content label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4e54c8;
+        }
+        
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+        }
+        
+        /* Animations from home page */
+        @keyframes blobFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(0, 247, 255, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(0, 247, 255, 0.8), 0 0 30px rgba(0, 247, 255, 0.4); }
+        }
+        
+        @keyframes headerGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            
+            .enhanced-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .charity-title {
+                font-size: 2.5rem;
+            }
+            
+            .charity-stats-hero {
+                gap: 1.5rem;
+            }
+            
+            .charity-cta-group {
+                flex-direction: column;
+            }
+            
+            .charity-cta {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Utility classes for animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background shapes from home page -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+        <div class="blob b5"></div>
+    </div>
+
+    <!-- Header with exact style from home page -->
+    <header class="enhanced-header">
+        <div class="header-content">
+            <h1 class="logo-text">
+                <i class="fas fa-heartbeat"></i> Care & Share Hub
+            </h1>
+            <nav class="enhanced-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="healthcare.html" class="nav-link">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Health Care</span>
+                </a>
+                <a href="charity.html" class="nav-link active">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Charity</span>
+                </a>
+                <a href="index.html#contact" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-glow"></div>
+    </header>
+
+    <!-- Charity Hero Section -->
+    <section class="charity-hero">
+        <div class="charity-hero-content">
+            <div class="charity-badge">
+                <i class="fas fa-heart"></i>
+                <span>Make a Real Difference</span>
+            </div>
+            
+            <h2 class="charity-title">
+                <span class="title-line">Support Causes That</span>
+                <span class="title-highlight">Matter Most</span>
+            </h2>
+            
+            <p class="charity-description">
+                Join thousands of donors making a positive impact worldwide. Every contribution, 
+                no matter the size, creates meaningful change in people's lives.
+            </p>
+            
+            <div class="charity-stats-hero">
+                <div class="stat-item fade-in">
+                    <span class="stat-number">2,847</span>
+                    <span class="stat-label">Lives Impacted</span>
+                </div>
+                <div class="stat-item fade-in delay-1">
+                    <span class="stat-number">156</span>
+                    <span class="stat-label">K Raised</span>
+                </div>
+                <div class="stat-item fade-in delay-2">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Active Charities</span>
+                </div>
+                <div class="stat-item fade-in delay-3">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Transparency</span>
+                </div>
+            </div>
+            
+            <div class="charity-cta-group">
+                <button id="specificDonationBtn" class="charity-cta primary-cta">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Specific Donation</span>
+                </button>
+                <button id="variousDonationBtn" class="charity-cta secondary-cta">
+                    <i class="fas fa-gift"></i>
+                    <span>Various Donation</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Charities Section -->
+    <section class="featured-charities">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-hands-helping"></i>
+                    Our Partner Charities
+                </h2>
+                <p class="section-subtitle">Verified organizations making real impact in communities worldwide</p>
+            </div>
+            
+            <div class="charities-grid">
+                <article class="charity-card fade-in">
+                    <div class="charity-card-header">
+                        <div class="charity-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="charity-badge">Healthcare</div>
+                    </div>
+                    <h4>Medical Aid Foundation</h4>
+                    <p>Providing essential medical care and supplies to underserved communities. Focus on maternal health and child nutrition programs.</p>
+                    <div class="charity-meta">
+                        <span class="focus"><i class="fas fa-crosshairs"></i> Healthcare</span>
+                        <span class="region"><i class="fas fa-globe"></i> Nationwide</span>
+                    </div>
+                    <div class="charity-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                        <span class="progress-text">85% of goal reached</span>
+                    </div>
+                    <button class="charity-donate-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Donate Now</span>
+                    </button>
+                </article>
+                
+                <article class="charity-card fade-in delay-1">
+                    <div class="charity-card-header">
+                        <div class="charity-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="charity-badge">Education</div>
+                    </div>
+                    <h4>Education First Initiative</h4>
+                    <p>Building schools and providing educational resources to children in rural areas. Empowering communities through knowledge.</p>
+                    <div class="charity-meta">
+                        <span class="focus"><i class="fas fa-crosshairs"></i> Education</span>
+                        <span class="region"><i class="fas fa-globe"></i> Rural Areas</span>
+                    </div>
+                    <div class="charity-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%"></div>
+                        </div>
+                        <span class="progress-text">72% of goal reached</span>
+                    </div>
+                    <button class="charity-donate-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Donate Now</span>
+                    </button>
+                </article>
+                
+                <article class="charity-card fade-in delay-2">
+                    <div class="charity-card-header">
+                        <div class="charity-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="charity-badge">Housing</div>
+                    </div>
+                    <h4>Shelter Hope Foundation</h4>
+                    <p>Creating safe housing solutions for families in need. Emergency shelters and long-term housing programs for vulnerable communities.</p>
+                    <div class="charity-meta">
+                        <span class="focus"><i class="fas fa-crosshairs"></i> Housing</span>
+                        <span class="region"><i class="fas fa-globe"></i> Urban Centers</span>
+                    </div>
+                    <div class="charity-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 93%"></div>
+                        </div>
+                        <span class="progress-text">93% of goal reached</span>
+                    </div>
+                    <button class="charity-donate-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Donate Now</span>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Your Impact Matters
+                </h2>
+                <p class="section-subtitle">See how your contributions create real change</p>
+            </div>
+            
+            <div class="impact-grid">
+                <div class="impact-item fade-in">
+                    <div class="impact-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Direct Impact</h4>
+                    <p>100% of your donation goes directly to the chosen cause. No hidden fees or administrative costs deducted from your contribution.</p>
+                    <div class="impact-stats">
+                        <span class="impact-number">100%</span>
+                        <span class="impact-label">Direct to Cause</span>
+                    </div>
+                </div>
+                
+                <div class="impact-item fade-in delay-1">
+                    <div class="impact-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Full Transparency</h4>
+                    <p>Track your donation's journey with detailed reports and real-time updates on project progress and impact metrics.</p>
+                    <div class="impact-stats">
+                        <span class="impact-number">98%</span>
+                        <span class="impact-label">Transparency Score</span>
+                    </div>
+                </div>
+                
+                <div class="impact-item fade-in delay-2">
+                    <div class="impact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Community Power</h4>
+                    <p>Join thousands of donors making a difference. Every contribution, no matter the size, creates positive change in communities.</p>
+                    <div class="impact-stats">
+                        <span class="impact-number">2,847</span>
+                        <span class="impact-label">Lives Impacted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="charity-testimonials">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Donor Stories
+                </h2>
+                <p class="section-subtitle">Hear from our generous donors about their experience</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah">
+                        </div>
+                        <div class="user-info">
+                            <h4>Sarah Johnson</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"I've been donating monthly for over a year now. The transparency reports show exactly how my money is being used. It's amazing to see the real impact!"</p>
+                    <div class="testimonial-badge">
+                        <i class="fas fa-user-check"></i>
+                        <span>Monthly Donor</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in delay-1">
+                    <div class="testimonial-header">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael">
+                        </div>
+                        <div class="user-info">
+                            <h4>Michael Chen</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The specific donation feature allowed me to support a cause close to my heart. The updates I receive make me feel connected to the impact."</p>
+                    <div class="testimonial-badge">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Specific Donor</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in delay-2">
+                    <div class="testimonial-header">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Emma">
+                        </div>
+                        <div class="user-info">
+                            <h4>Emma Rodriguez</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"As a first-time donor, I was impressed by how easy the process was. The platform made me feel confident about where my money was going."</p>
+                    <div class="testimonial-badge">
+                        <i class="fas fa-certificate"></i>
+                        <span>First-time Donor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal" id="modalBox">
+            <div class="modal-header">
+                <h3 id="modalTitle">Make Your Donation</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="modal-content">
+                <p>Select a donation type to continue.</p>
+            </div>
+        </div>
+    </div>
+
+        <script>
+    // Modal functionality
+    const specificDonationBtn = document.getElementById('specificDonationBtn');
+    const variousDonationBtn = document.getElementById('variousDonationBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+
+    // Open modal for specific donation
+    specificDonationBtn.addEventListener('click', () => {
+        modalTitle.textContent = 'Specific Donation';
+        modalContent.innerHTML = `
+            <form id="donationForm" method="POST" action="process_donation.php">
+                <input type="hidden" name="donation_type" value="specific">
+                <label>Donation Amount (RM):</label>
+                <input type="number" id="donationAmount" name="amount" placeholder="Enter amount" min="1" required>
+                <label>Choose Charity:</label>
+                <select id="charityChoice" name="charity_id" required>
+                    <option value="">Select a charity</option>
+                    <option value="1" data-name="Medical Aid Foundation">Medical Aid Foundation</option>
+                    <option value="2" data-name="Education First Initiative">Education First Initiative</option>
+                    <option value="3" data-name="Shelter Hope Foundation">Shelter Hope Foundation</option>
+                </select>
+                <input type="hidden" name="charity_name" id="charityName">
+                <button type="submit" class="submit-btn">Donate Now</button>
+            </form>
+        `;
+        modalOverlay.classList.add('active');
+        
+        // Update charity name when selection changes
+        document.getElementById('charityChoice').addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            document.getElementById('charityName').value = selectedOption.getAttribute('data-name');
+        });
+    });
+
+    // Open modal for various donation
+    variousDonationBtn.addEventListener('click', () => {
+        modalTitle.textContent = 'Various Donation';
+        modalContent.innerHTML = `
+            <form id="donationForm" method="POST" action="process_donation.php">
+                <input type="hidden" name="donation_type" value="various">
+                <label>Total Donation Amount (RM):</label>
+                <input type="number" id="totalAmount" name="amount" placeholder="Enter total amount" min="1" required>
+                <label>Distribution Method:</label>
+                <select id="distributionMethod" name="distribution_method" required>
+                    <option value="equal">Equal Distribution</option>
+                    <option value="random">Random Percentage</option>
+                </select>
+                <button type="submit" class="submit-btn">Donate Now</button>
+            </form>
+        `;
+        modalOverlay.classList.add('active');
+    });
+
+    // Close modal
+    modalClose.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+    // Add click events to charity cards
+    document.querySelectorAll('.charity-donate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const charityCard = btn.closest('.charity-card');
+            const charityName = charityCard.querySelector('h4').textContent;
+            let charityId;
+            
+            // Determine charity ID based on name
+            if (charityName === "Medical Aid Foundation") charityId = 1;
+            else if (charityName === "Education First Initiative") charityId = 2;
+            else if (charityName === "Shelter Hope Foundation") charityId = 3;
+            
+            modalTitle.textContent = `Donate to ${charityName}`;
+            modalContent.innerHTML = `
+                <form id="donationForm" method="POST" action="process_donation.php">
+                    <input type="hidden" name="donation_type" value="specific">
+                    <input type="hidden" name="charity_id" value="${charityId}">
+                    <input type="hidden" name="charity_name" value="${charityName}">
+                    <label>Donation Amount (RM):</label>
+                    <input type="number" id="donationAmount" name="amount" placeholder="Enter amount" min="1" required>
+                    <button type="submit" class="submit-btn">Donate Now</button>
+                </form>
+            `;
+            modalOverlay.classList.add('active');
+        });
+    });
+
+    // Handle form submission with AJAX to prevent page reload
+    document.addEventListener('submit', function(e) {
+        if (e.target && e.target.id === 'donationForm') {
+            e.preventDefault();
+            if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+                alert('Please open this site via a local web server (e.g., XAMPP) such as http://localhost/your-folder/charity.html. Directly opening the HTML file (file://) prevents requests to PHP.');
+                return;
+            }
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            fetch(new URL(form.action, window.location.href), {
+                method: 'POST',
+                body: formData
+            })
+            .then(async (response) => {
+                const text = await response.text();
+                const isErrorText = text.trim().toLowerCase().startsWith('error:');
+                if (!response.ok || isErrorText) {
+                    throw new Error(text || 'Request failed');
+                }
+                alert(text || 'Donation recorded successfully! Thank you for your generosity.');
+                modalOverlay.classList.remove('active');
+            })
+            .catch(error => {
+                alert(`Error: ${error.message || 'There was an error with your donation. Please try again.'}`);
+                console.error('Donation error:', error);
+            });
+        }
+    });
+
+    // Scroll animations
+    function checkVisibility() {
+        const elements = document.querySelectorAll('.fade-in');
+        elements.forEach(element => {
+            const position = element.getBoundingClientRect();
+            // Checking if the element is in the viewport
+            if(position.top < window.innerHeight && position.bottom >= 0) {
+                element.classList.add('visible');
+                
+                // Animate progress bars
+                if(element.querySelector('.progress-fill')) {
+                    const progressFill = element.querySelector('.progress-fill');
+                    const width = progressFill.style.width;
+                    progressFill.style.width = '0';
+                    setTimeout(() => {
+                        progressFill.style.width = width;
+                    }, 300);
+                }
+            }
+        });
+    }
+
+    // Initial check and scroll listener
+    window.addEventListener('load', checkVisibility);
+    window.addEventListener('scroll', checkVisibility);
+
+    // Animate stats counter
+    function animateValue(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            element.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // Animate stats when they become visible
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumber = entry.target.querySelector('.stat-number');
+                if (statNumber && !statNumber.classList.contains('animated')) {
+                    statNumber.classList.add('animated');
+                    const value = parseInt(statNumber.textContent.replace(/,/g, ''));
+                    animateValue(statNumber, 0, value, 2000);
+                }
+            }
+        });
+    }, { threshold: 0.5 });
+
+    // Observe all stat items
+    document.querySelectorAll('.stat-item').forEach(item => {
+        observer.observe(item);
+    });
+</script>
+</body>
+</html>
